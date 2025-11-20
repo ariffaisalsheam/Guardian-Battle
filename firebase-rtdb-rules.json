@@ -1,0 +1,30 @@
+{
+    "rules": {
+        "online": {
+            ".read": "auth != null",
+            "$uid": {
+                ".write": "auth != null && auth.uid == $uid"
+            }
+        },
+        "challenges": {
+            "$toUserId": {
+                ".read": "auth != null && auth.uid == $toUserId",
+                "$fromUserId": {
+                    ".write": "auth != null && (auth.uid == $fromUserId || auth.uid == $toUserId)"
+                }
+            }
+        },
+        "battles": {
+            ".read": "auth != null",
+            "$battleId": {
+                ".write": "auth != null"
+            }
+        },
+        "user_battles": {
+            "$uid": {
+                ".read": "auth != null && auth.uid == $uid",
+                ".write": "auth != null"
+            }
+        }
+    }
+}
