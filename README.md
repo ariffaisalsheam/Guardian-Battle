@@ -1,16 +1,88 @@
-# React + Vite
+# Guardian Battle
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Guardian Battle is a cyberpunk-themed, turn-based battle game with:
 
-Currently, two official plugins are available:
+- **Practice Mode** (local `boardgame.io` match vs AI)
+- **Realtime Multiplayer** (Firebase Realtime Database turn system)
+- **Persistent progression** (Firebase Firestore player profiles)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+For the authoritative mechanics, see [GAME_MECHANICS.md](GAME_MECHANICS.md).
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Turn-based combat: Attack / Special / Defend / Heal (potions)
+- Guardian classes: Warrior / Mage / Rogue with unique specials
+- Practice Mode vs AI (difficulty-based opponents)
+- Multiplayer lobby: online presence, challenges, and battles
+- Progression: XP → Level → Rank, plus achievements
+- Economy: coins, marketplace gear, premium avatars
+- PWA support via `vite-plugin-pwa`
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React + Vite
+- Tailwind CSS
+- `boardgame.io` (Practice Mode)
+- Firebase
+    - Auth (Email/Password)
+    - Firestore (player profiles, progression, marketplace, achievements)
+    - Realtime Database (presence, challenges, multiplayer battles)
+
+## Prerequisites
+
+- Node.js (16+)
+- npm
+
+## Setup
+
+1) Install dependencies:
+
+```bash
+npm install
+```
+
+2) Firebase configuration:
+
+- This project initializes Firebase in [src/firebase.js](src/firebase.js).
+- To run against your own Firebase project, replace the config object with your Firebase project settings.
+- Enable in Firebase Console:
+    - Authentication → Email/Password
+    - Firestore
+    - Realtime Database
+
+## Run
+
+Development server:
+
+```bash
+npm run dev
+```
+
+Then open `http://localhost:5173`.
+
+## Scripts
+
+- `npm run dev` — start Vite dev server
+- `npm run build` — production build
+- `npm run preview` — preview the production build
+- `npm run lint` — run ESLint
+
+## Project Structure
+
+```
+src/
+    assets/         # Images and static assets
+    components/     # UI components (Layout, Modals, etc.)
+    config/         # Guardian classes & configuration
+    context/        # React contexts (Auth, Toast)
+    game/           # Practice game (boardgame.io) + multiplayer board
+    pages/          # Routes (Home, Lobby, Practice, Marketplace, etc.)
+    services/       # Firebase services (profile, multiplayer, achievements)
+    utils/          # Level/rating/reward helpers
+    App.jsx         # Routing
+    firebase.js     # Firebase initialization
+```
+
+## Notes
+
+- The `package.json` name is `guardian-battle`; the app/product name is Guardian Battle.
